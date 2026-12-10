@@ -43,7 +43,7 @@ The **serverless message queuing & durable execution market** is estimated at **
 
 ## 📦 Open-Source GitHub Projects
 
-| Stars | Project | Category | Description |
+| GitHub_Stars | Project | Category | Description |
 |-------|---------|----------|-------------|
 | [![Redis Stars](https://img.shields.io/github/stars/redis/redis?style=social&label=★&color=white)](https://github.com/redis/redis/stargazers) | **[Redis](https://github.com/redis/redis)** (77,992 ⭐) | In-Memory Data Store + Streams | Built-in Streams provide lightweight message broker with consumer groups, persistence, `XACK`, replay from any ID. Sub-ms latency, low ops complexity if Redis already deployed. Trade-off vs Kafka: manual sharding, memory-bound retention. At-least-once delivery. |
 | [![Apache Airflow Stars](https://img.shields.io/github/stars/apache/airflow?style=social&label=★&color=white)](https://github.com/apache/airflow/stargazers) | **[Apache Airflow](https://github.com/apache/airflow)** (47,885 ⭐) | Workflow Orchestration | DAG-based workflow platform with rich scheduler, operators, and UI. Not a message broker but often used for durable execution patterns. Extensive provider ecosystem. |
@@ -65,7 +65,7 @@ The **serverless message queuing & durable execution market** is estimated at **
 | [![Apache ActiveMQ Artemis Stars](https://img.shields.io/github/stars/apache/activemq-artemis?style=social&label=★&color=white)](https://github.com/apache/activemq-artemis/stargazers) | **[ActiveMQ Artemis](https://github.com/apache/activemq-artemis)** (1,078 ⭐) | Multi-Protocol Broker | Apache 2.0, supports AMQP, MQTT, STOMP, OpenWire. AWS offers via Amazon MQ. High performance, clustering. |
 | [![HStreamDB Stars](https://img.shields.io/github/stars/hstreamdb/hstream?style=social&label=★&color=white)](https://github.com/hstreamdb/hstream/stargazers) | **[HStreamDB](https://github.com/hstreamdb/hstream)** (722 ⭐) | Streaming Database | SQL-based stream processing, persistent storage, Kafka-compatible. Built on Raft consensus. |
 
-> **Sorting**: By GitHub stars descending. Badges link to each repo's stargazers page. `style=social` and `color=white` per requirements.
+> **Sorting**: By GitHub_Stars descending. Badges link to each repo's stargazers page. `style=social` and `color=white` per requirements.
 
 ---
 
@@ -80,7 +80,7 @@ The **serverless message queuing & durable execution market** is estimated at **
 
 1. **Fork** the repo.
 2. **Add/edit entries** in `README.md` (follow existing format).
-3. **Include**: name, link, 1–2 sentence description, SaaS or open-source, pricing/free tier (for SaaS), stars (for OSS).
+3. **Include**: name, link, 1–2 sentence description, SaaS or open-source, pricing/free tier (for SaaS), GitHub_Stars (for OSS).
 4. **Submit PR** with a short explanation.
 
 ⭐ **Star the repo** if you find it useful!
