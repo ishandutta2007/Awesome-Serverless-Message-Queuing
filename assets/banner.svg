@@ -1,0 +1,223 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient backgrounds -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#161b22;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d1117;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#a371f7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f78166;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b949e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6e7681;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Animated gradient for flowing particles -->
+    <linearGradient id="particleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:0.6" />
+      <stop offset="50%" style="stop-color:#a371f7;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#f78166;stop-opacity:0.6" />
+    </linearGradient>
+    
+    <!-- Glow filter for title -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Soft glow for particles -->
+    <filter id="particleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Message queue animation path -->
+    <path id="queuePath1" d="M 100 200 Q 300 150 500 200 Q 700 250 900 200 Q 1100 150 1150 200" fill="none"/>
+    <path id="queuePath2" d="M 100 230 Q 300 280 500 230 Q 700 180 900 230 Q 1100 280 1150 230" fill="none"/>
+    <path id="queuePath3" d="M 100 170 Q 300 120 500 170 Q 700 220 900 170 Q 1100 120 1150 170" fill="none"/>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGradient)"/>
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.5" opacity="0.3"/>
+  </pattern>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+  
+  <!-- Animated flowing particles (message queue visualization) -->
+  <g filter="url(#particleGlow)">
+    <!-- Path 1 particles -->
+    <circle r="4" fill="url(#particleGradient)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#queuePath1"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="url(#particleGradient)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="2s">
+        <mpath href="#queuePath1"/>
+      </animateMotion>
+    </circle>
+    <circle r="3.5" fill="url(#particleGradient)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="4s">
+        <mpath href="#queuePath1"/>
+      </animateMotion>
+    </circle>
+    <circle r="2.5" fill="url(#particleGradient)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="6s">
+        <mpath href="#queuePath1"/>
+      </animateMotion>
+    </circle>
+    
+    <!-- Path 2 particles -->
+    <circle r="3" fill="#f78166" opacity="0.5">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="1s">
+        <mpath href="#queuePath2"/>
+      </animateMotion>
+    </circle>
+    <circle r="2.5" fill="#f78166" opacity="0.5">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="3.5s">
+        <mpath href="#queuePath2"/>
+      </animateMotion>
+    </circle>
+    <circle r="3.5" fill="#f78166" opacity="0.5">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="6s">
+        <mpath href="#queuePath2"/>
+      </animateMotion>
+    </circle>
+    
+    <!-- Path 3 particles -->
+    <circle r="3" fill="#58a6ff" opacity="0.5">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="0.5s">
+        <mpath href="#queuePath3"/>
+      </animateMotion>
+    </circle>
+    <circle r="2.5" fill="#58a6ff" opacity="0.5">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="4s">
+        <mpath href="#queuePath3"/>
+      </animateMotion>
+    </circle>
+    <circle r="3.5" fill="#58a6ff" opacity="0.5">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="8s">
+        <mpath href="#queuePath3"/>
+      </animateMotion>
+    </circle>
+  </g>
+  
+  <!-- Floating geometric shapes (background decoration) -->
+  <g opacity="0.08">
+    <!-- Hexagon 1 -->
+    <polygon points="600,50 650,75 650,125 600,150 550,125 550,75" fill="#58a6ff">
+      <animateTransform attributeName="transform" type="rotate" from="0 600 100" to="360 600 100" dur="60s" repeatCount="indefinite"/>
+    </polygon>
+    
+    <!-- Hexagon 2 -->
+    <polygon points="200,80 230,95 230,125 200,140 170,125 170,95" fill="#a371f7">
+      <animateTransform attributeName="transform" type="rotate" from="0 200 110" to="-360 200 110" dur="45s" repeatCount="indefinite"/>
+    </polygon>
+    
+    <!-- Hexagon 3 -->
+    <polygon points="950,120 980,135 980,165 950,180 920,165 920,135" fill="#f78166">
+      <animateTransform attributeName="transform" type="rotate" from="0 950 150" to="360 950 150" dur="50s" repeatCount="indefinite"/>
+    </polygon>
+    
+    <!-- Square 1 -->
+    <rect x="100" y="250" width="30" height="30" fill="#58a6ff" rx="4">
+      <animateTransform attributeName="transform" type="rotate" from="0 115 265" to="360 115 265" dur="30s" repeatCount="indefinite"/>
+    </rect>
+    
+    <!-- Square 2 -->
+    <rect x="1050" y="60" width="25" height="25" fill="#a371f7" rx="4">
+      <animateTransform attributeName="transform" type="rotate" from="0 1062.5 72.5" to="-360 1062.5 72.5" dur="35s" repeatCount="indefinite"/>
+    </rect>
+    
+    <!-- Circle 1 -->
+    <circle cx="300" cy="60" r="20" fill="#f78166">
+      <animate attributeName="r" values="20;25;20" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.08;0.15;0.08" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Circle 2 -->
+    <circle cx="850" cy="250" r="15" fill="#58a6ff">
+      <animate attributeName="r" values="15;20;15" dur="5s" repeatCount="indefinite" begin="2s"/>
+      <animate attributeName="opacity" values="0.08;0.15;0.08" dur="5s" repeatCount="indefinite" begin="2s"/>
+    </circle>
+  </g>
+  
+  <!-- Connection lines animation (message flow) -->
+  <g stroke="url(#particleGradient)" stroke-width="1.5" fill="none" opacity="0.3" filter="url(#particleGlow)">
+    <line x1="150" y1="200" x2="350" y2="200" stroke-dasharray="10,5">
+      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="400" y1="170" x2="600" y2="170" stroke-dasharray="10,5">
+      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
+    </line>
+    <line x1="650" y1="230" x2="850" y2="230" stroke-dasharray="10,5">
+      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="1.8s" repeatCount="indefinite" begin="1s"/>
+    </line>
+    <line x1="900" y1="200" x2="1050" y2="200" stroke-dasharray="10,5">
+      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="2.2s" repeatCount="indefinite" begin="1.5s"/>
+    </line>
+  </g>
+  
+  <!-- Foreground: Title and Subtitle (always on top) -->
+  <g>
+    <!-- Title -->
+    <text x="600" y="115" 
+          font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" 
+          font-size="42" 
+          font-weight="700" 
+          fill="url(#titleGradient)" 
+          text-anchor="middle" 
+          dominant-baseline="middle"
+          filter="url(#glow)"
+          letter-spacing="1.5px">
+      Awesome Serverless Message Queuing
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="600" y="170" 
+          font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" 
+          font-size="16" 
+          font-weight="400" 
+          fill="url(#subtitleGradient)" 
+          text-anchor="middle" 
+          dominant-baseline="middle"
+          letter-spacing="0.5px">
+      Curated List of SaaS Platforms &amp; Open-Source Projects for Managed Brokers, Durable Execution &amp; Event-Driven Messaging
+    </text>
+    
+    <!-- Decorative separator line -->
+    <line x1="400" y1="195" x2="800" y2="195" stroke="url(#titleGradient)" stroke-width="2" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" from="0" to="20" dur="3s" repeatCount="indefinite"/>
+    </line>
+    
+    <!-- Tech tags -->
+    <g font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="11" font-weight="500" text-anchor="middle">
+      <text x="420" y="220" fill="#58a6ff" opacity="0.8">☁️ Serverless</text>
+      <text x="600" y="220" fill="#a371f7" opacity="0.8">📬 Message Queue</text>
+      <text x="780" y="220" fill="#f78166" opacity="0.8">⚡ Event-Driven</text>
+      <text x="420" y="242" fill="#7ee787" opacity="0.8">🔄 Durable Execution</text>
+      <text x="600" y="242" fill="#ffa657" opacity="0.8">📡 Pub/Sub</text>
+      <text x="780" y="242" fill="#d2a8ff" opacity="0.8">🌊 Streaming</text>
+    </g>
+  </g>
+  
+  <!-- Subtle animated border -->
+  <rect x="10" y="10" width="1180" height="280" fill="none" stroke="url(#titleGradient)" stroke-width="1" opacity="0.3" rx="8">
+    <animate attributeName="opacity" values="0.2;0.4;0.2" dur="6s" repeatCount="indefinite"/>
+  </rect>
+</svg>
